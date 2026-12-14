@@ -1,0 +1,35 @@
+name: Expense Tracker Python Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Check Python Syntax
+        run: python -m py_compile Expense_Tracker.py
+
+      - name: Workflow Completed
+        run: echo "Expense Tracker syntax check passed!"
+        
